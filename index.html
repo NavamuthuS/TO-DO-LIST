@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today — To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- spiral binder holes : signature element -->
+    <div class="spiral" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main class="notebook">
+      <header class="notebook__head">
+        <p class="eyebrow">Daily Planner</p>
+        <h1 class="title">Today<span class="title__dot">.</span></h1>
+        <p class="date" id="todayDate"></p>
+      </header>
+
+      <form class="add-row" id="addForm">
+        <input
+          type="text"
+          id="taskInput"
+          class="add-row__input"
+          placeholder="Write a task on the line…"
+          autocomplete="off"
+        />
+        <input
+          type="date"
+          id="dateInput"
+          class="add-row__date"
+          aria-label="Due date"
+        />
+        <button type="submit" class="add-row__btn" aria-label="Add task">+</button>
+      </form>
+
+      <nav class="filters" id="filters">
+        <button class="filters__btn is-active" data-filter="all">All</button>
+        <button class="filters__btn" data-filter="active">Active</button>
+        <button class="filters__btn" data-filter="completed">Done</button>
+        <button class="filters__btn" data-filter="overdue">Overdue</button>
+      </nav>
+
+      <div class="list" id="taskList">
+        <!-- month groups render here -->
+      </div>
+
+      <p class="empty" id="emptyState">Nothing here yet. Add your first task above.</p>
+
+      <footer class="notebook__foot">
+        <span id="countLabel">0 tasks left</span>
+        <button class="clear-btn" id="clearCompleted">Clear done</button>
+      </footer>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
